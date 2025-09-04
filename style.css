@@ -1,79 +1,93 @@
 /*
 Theme Name: Shoptimizer Child
+Description: Child theme personalizado de Shoptimizer con homepage custom
 Template: shoptimizer
-Description: Child theme de Shoptimizer
 Version: 1.0.0
 */
 
-@import url("../shoptimizer/style.css");
-
-/* Para el texto y los iconos */
-ul#menu-secondary-menu.menu li a {
-    color: #ffffff !important;
-}
-
-/* Para asegurar que los iconos también cambien */
-ul#menu-secondary-menu.menu li a i,
-ul#menu-secondary-menu.menu li a svg,
-ul#menu-secondary-menu.menu li a .icon {
-    color: #ffffff !important;
-    fill: #ffffff !important;
-}
-
 /* ================================
-   HOMEPAGE PERSONALIZADA - CSS
+   VARIABLES CSS
    ================================ */
-
-/* Variables CSS para colores */
 :root {
-    --primary-color: #ff6b35;
-    --secondary-color: #1a1a1a;
+    --primary-color: #2c5aa0;
+    --secondary-color: #1a365d;
     --accent-color: #ffd700;
-    --text-color: #333;
-    --light-bg: #f8f9fa;
     --white: #ffffff;
-    --border-color: #e0e0e0;
-    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+    --light-bg: #f8f9fa;
+    --text-color: #333333;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 /* ================================
-   CORRECCIONES ESPECÍFICAS
+   CORRECCIONES ESPECÍFICAS HOMEPAGE
    ================================ */
 
-/* Ocultar breadcrumbs en página de inicio */
+/* Ocultar elementos de Shoptimizer en homepage */
 .page-template-page-home .woocommerce-breadcrumb,
+.page-template-page-home .archive-header,
 .home .woocommerce-breadcrumb,
 .breadcrumb-trail {
     display: none !important;
 }
 
-/* Ajustar el contenedor principal para eliminar padding superior SOLO en homepage */
-.page-template-page-home .site-main,
-.home .site-main {
+/* Eliminar padding del contenedor principal SOLO en homepage */
+.page-template-page-home .site-content {
     padding-top: 0 !important;
-    margin-top: 0 !important;
+}
+
+/* Mantener .shoptimizer-archive pero sin padding superior en homepage */
+.page-template-page-home .shoptimizer-archive {
+    padding-top: 0 !important;
+}
+
+/* Eliminar solo el .archive-header dentro de .shoptimizer-archive */
+.page-template-page-home .shoptimizer-archive .archive-header {
+    display: none !important;
+}
+
+/* El contenido principal sin restricciones en homepage */
+.page-template-page-home .site-main {
+    padding: 0 !important;
+    margin: 0 !important;
 }
 
 /* ================================
-   HERO BANNER - CORREGIDO
+   HERO BANNER FULL WIDTH
    ================================ */
-
-/* Hero banner completamente full width */
 .hero-banner {
-    width: 100vw !important;
     position: relative;
-    left: 50% !important;
-    right: 50% !important;
-    margin-left: -50vw !important;
-    margin-right: -50vw !important;
-    background: url('images/hero-banner-talagorra.jpg') center/cover no-repeat;
-    padding: 80px 0;
-    margin-bottom: 60px;
+    background-image: url('images/banner.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 400px;
+    margin: 0;
     overflow: hidden;
-    box-sizing: border-box;
+
+    /* Full width método Shoptimizer */
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-bottom: 60px;
 }
 
-/* Overlay oscuro para legibilidad del texto */
+/* Media queries para imágenes responsive */
+@media (max-width: 1024px) {
+    .hero-banner {
+        background-image: url('images/banner_tablet.jpg');
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-banner {
+        background-image: url('images/banner_mobile.jpg');
+    }
+}
+
+/* Overlay para legibilidad
 .hero-banner::before {
     content: '';
     position: absolute;
@@ -83,18 +97,18 @@ ul#menu-secondary-menu.menu li a .icon {
     bottom: 0;
     background: rgba(0, 0, 0, 0.4);
     z-index: 1;
-}
+} */
 
-/* Contenedor interno del hero */
+/* Contenido del hero respetando max-width de Shoptimizer */
 .hero-content {
-    max-width: 1200px;
+    max-width: 1170px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
+    padding: 0 2.617924em;
+    /* Igual que .col-full */
     gap: 40px;
-    box-sizing: border-box;
     position: relative;
     z-index: 2;
 }
@@ -121,7 +135,7 @@ ul#menu-secondary-menu.menu li a .icon {
     font-weight: 700;
     line-height: 1.1;
     margin: 0 0 20px 0;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .hero-subtitle {
@@ -144,8 +158,9 @@ ul#menu-secondary-menu.menu li a .icon {
 
 .hero-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
     color: var(--primary-color);
+    text-decoration: none;
 }
 
 .hero-image {
@@ -160,19 +175,63 @@ ul#menu-secondary-menu.menu li a .icon {
     box-shadow: var(--shadow);
 }
 
-/* Eliminar restricciones que causan el zócalo blanco */
-.site-main {
-    overflow-x: visible !important;
+
+/* ================================
+   SOLUCIÓN SIMPLE - RESPETANDO SHOPTIMIZER
+   ================================ */
+
+/* SOLO corregir el margin negativo que descentra, sin violar nada más */
+.page-template-page-home ul.products {
+    margin-left: 0 !important;
+}
+
+/* Usar el método correcto de Shoptimizer para quitar sidebar */
+.page-template-page-home .content-area {
+    width: 100% !important;
+    float: none !important;
 }
 
 /* ================================
-   PRODUCTOS SECTION
+   CORRECCIÓN HOVERS INCONSISTENTES
    ================================ */
 
+/* Normalizar hovers para todos los productos en homepage */
+.page-template-page-home ul.products li.product {
+    /* Asegurar que todos tengan el mismo comportamiento de hover */
+}
+
+.page-template-page-home ul.products li.product:hover {
+    /* Forzar mismo hover para todos los tipos de producto */
+    z-index: 2 !important;
+}
+
+/* Corregir hover específico para productos variables */
+.page-template-page-home ul.products li.product.product-type-variable:hover::before {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Corregir hover para productos en oferta */
+.page-template-page-home ul.products li.product.on-sale:hover::before {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Aplicar el sistema col-full a products-section */
 .products-section {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+    box-sizing: content-box;
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 1170px;
+    padding-right: 2.617924em;
+    padding-left: 2.617924em;
+}
+
+@media (max-width: 992px) {
+    .products-section {
+        padding-right: 1em;
+        padding-left: 1em;
+    }
 }
 
 .category-section {
@@ -204,96 +263,131 @@ ul#menu-secondary-menu.menu li a .icon {
 
 .view-all:hover {
     color: var(--secondary-color);
+    text-decoration: none;
 }
 
 /* ================================
-   CAROUSEL ESPECÍFICO PARA SHORTCODE
+   BANNER CAROUSEL FULL WIDTH
    ================================ */
 
-/* Wrapper del carousel */
-.carousel-wrapper {
+.banner-carousel-section {
+    width: 100vw;
     position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-top: 80px;
+    margin-bottom: 80px;
     overflow: hidden;
-    margin-bottom: 40px;
-    padding: 0 60px; /* Espacio para los botones */
 }
 
-/* Contenedor del carousel */
-.carousel-container {
+.banner-carousel-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
     overflow: hidden;
 }
 
-/* Lista de productos en el carousel */
-.carousel-container .products {
-    display: flex !important;
-    transition: transform 0.5s ease;
-    gap: 20px;
-    will-change: transform;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+.banner-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
 }
 
-/* Productos individuales en el carousel */
-.carousel-container .products li.product {
-    min-width: 280px;
-    flex-shrink: 0;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-/* Botones de navegación del carousel */
-.carousel-nav {
+.banner-slide {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.95);
-    color: var(--primary-color);
-    border: none;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    z-index: 10;
-    font-size: 24px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.carousel-nav:hover {
-    background: var(--white);
-    transform: translateY(-50%) scale(1.1);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+.banner-slide.active {
+    opacity: 1;
 }
 
-.carousel-prev {
-    left: 10px;
+.banner-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
 }
 
-.carousel-next {
-    right: 10px;
+.banner-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 600px;
+    padding: 0 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* ================================
-   BENEFITS SECTION
-   ================================ */
+.banner-content h2 {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+}
+
+.banner-content p {
+    font-size: 20px;
+    margin: 0 0 24px 0;
+    opacity: 0.9;
+}
+
+.banner-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: var(--accent-color);
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.banner-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    color: var(--secondary-color);
+}
+
+
 
 .benefits-section {
     background: var(--light-bg);
     padding: 60px 0;
     margin-top: 80px;
+
+    /* Full width como el hero */
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
 }
 
 .benefits-container {
-    max-width: 1200px;
+    max-width: 1170px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 40px;
-    padding: 0 20px;
+    padding: 0 2.617924em;
+    /* Igual que .col-full */
 }
 
 .benefit-item {
@@ -331,149 +425,48 @@ ul#menu-secondary-menu.menu li a .icon {
    RESPONSIVE DESIGN
    ================================ */
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
     .hero-content {
         flex-direction: column;
         text-align: center;
         gap: 30px;
+        padding: 0 1em;
+        /* Responsive igual que Shoptimizer */
     }
-    
+
     .hero-title {
         font-size: 36px;
     }
-    
+
     .category-header {
         flex-direction: column;
         gap: 15px;
         text-align: center;
     }
-    
-    .carousel-wrapper {
-        padding: 0 20px;
-    }
-    
-    .carousel-container .products li.product {
-        min-width: 250px;
-    }
-    
+
     .benefits-container {
         grid-template-columns: 1fr;
         gap: 30px;
-    }
-    
-    .carousel-nav {
-        width: 40px;
-        height: 40px;
-        font-size: 20px;
-    }
-    
-    .carousel-prev {
-        left: 5px;
-    }
-    
-    .carousel-next {
-        right: 5px;
+        padding: 0 1em;
     }
 }
 
 @media (max-width: 480px) {
     .hero-banner {
-        padding: 40px 0;
+       height: 250px;
     }
-    
+
     .hero-title {
         font-size: 28px;
     }
-    
+
     .hero-subtitle {
         font-size: 16px;
     }
-    
-    .carousel-wrapper {
-        padding: 0 10px;
-    }
-    
-    .carousel-container .products li.product {
-        min-width: 220px;
-    }
-    
+
     .category-header h2 {
         font-size: 24px;
     }
-    
-    .carousel-nav {
-        display: none !important;
-    }
-    
-    .carousel-container .products {
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-    }
-    
-    .carousel-container .products li.product {
-        scroll-snap-align: start;
-    }
-}
-
-/* ================================
-   FIX ESPECÍFICO PARA EL ZÓCALO BLANCO
-   ================================ */
-
-/* LA LÍNEA CLAVE QUE FUNCIONÓ - pero más específica */
-.page-template-page-home .hero-banner,
-.page-template-page-home .hero-banner *,
-.home .hero-banner,
-.home .hero-banner * {
-    max-width: none !important;
-}
-
-/* Fix específico para el contenedor Shoptimizer que causa el zócalo */
-.shoptimizer-archive {
-    max-width: none !important;
-    width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-}
-
-/* Contenedores principales sin restricciones */
-.page-template-page-home .site-main,
-.home .site-main {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    max-width: none !important;
-    width: 100% !important;
-}
-
-.page-template-page-home .content-area,
-.home .content-area {
-    max-width: none !important;
-    width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-}
-
-.page-template-page-home .site-content,
-.home .site-content {
-    max-width: none !important;
-    width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-}
-
-/* TODOS los contenedores que puedan limitar el ancho */
-.shoptimizer-container,
-.container,
-.site-container {
-    max-width: none !important;
-    width: 100% !important;
-    padding: 0 !important;
-}
-
-/* Prevenir scroll horizontal */
-body.page-template-page-home,
-body.home {
-    overflow-x: hidden;
 }
 
 /* ================================
@@ -497,48 +490,294 @@ body.home {
     color: #721c24;
 }
 
+/* ================================
+   GALERÍA FULL-WIDTH REAL - SIN LIMITACIONES
+   ================================ */
 
-
-
-
-
-
-
-
-
-/* SOLO PARA GRID DE PRODUCTOS - NO CARRUSEL 
-
-Asegurar que sea un grid normal 
-.products {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 20px;
-    list-style: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
+.gallery-section {
+    /* Full width usando método Shoptimizer */
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-bottom: 80px;
+    padding: 60px 0;
+    background: var(--light-bg);
 }
 
-/* Elementos del grid 
-.products li.product {
-    flex: 0 0 calc(25% - 15px) !important; /* 4 columnas 
-    max-width: calc(25% - 15px) !important;
-    margin: 0 !important;
-    list-style: none !important;
+.gallery-header {
+    text-align: center;
+    margin-bottom: 50px;
+    /* Header centrado pero sin limitación de ancho */
+    padding: 0 40px;
 }
 
-/* Responsive 
-@media (max-width: 768px) {
-    .products li.product {
-        flex: 0 0 calc(50% - 10px) !important; /* 2 columnas en tablet 
-        max-width: calc(50% - 10px) !important;
+.gallery-header h2 {
+    font-size: 32px;
+    color: var(--secondary-color);
+    margin: 0 0 15px 0;
+    font-weight: 600;
+}
+
+.gallery-grid {
+    /* SIN max-width - usar todo el ancho disponible */
+    margin: 0 auto;
+    padding: 0 40px;
+    
+    /* CSS Columns para verdadero efecto masonry */
+    column-count: auto;
+    column-width: 220px;
+    column-gap: 16px;
+    column-fill: balance;
+    
+    /* Centrar el contenido masonry
+    text-align: center;
+    max-width: fit-content; */
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    background: var(--white);
+    
+    /* Masonry específico */
+    break-inside: avoid;
+    margin-bottom: 16px;
+    display: inline-block;
+    width: 100%;
+    
+    /* Alturas variables para efecto masonry natural */
+}
+
+.gallery-item:nth-child(2n) {
+    padding-bottom: 8px;
+}
+
+.gallery-item:nth-child(3n) {
+    padding-bottom: 16px;
+}
+
+.gallery-item:nth-child(5n) {
+    padding-bottom: 12px;
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.03);
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-color);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+/* ================================
+   RESPONSIVE BREAKPOINTS OPTIMIZADOS
+   ================================ */
+
+/* Pantallas muy grandes - aprovechar todo el espacio */
+@media (min-width: 1400px) {
+    .gallery-grid {
+        column-width: 240px;
+        padding: 0 60px;
+        max-width: calc(100vw - 120px);
+    }
+    
+    .gallery-header {
+        padding: 0 60px;
     }
 }
 
-@media (max-width: 480px) {
-    .products li.product {
-        flex: 0 0 100% !important; /* 1 columna en móvil 
-        max-width: 100% !important;
+/* Desktop estándar */
+@media (max-width: 1399px) and (min-width: 1200px) {
+    .gallery-grid {
+        column-width: 200px;
+        padding: 0 50px;
+        max-width: calc(100vw - 100px);
+    }
+    
+    .gallery-header {
+        padding: 0 50px;
     }
 }
 
-*/
+/* Laptop */
+@media (max-width: 1199px) and (min-width: 992px) {
+    .gallery-grid {
+        column-width: 180px;
+        column-gap: 14px;
+        padding: 0 40px;
+        max-width: calc(100vw - 80px);
+    }
+    
+    .gallery-item {
+        margin-bottom: 14px;
+    }
+    
+    .gallery-header {
+        padding: 0 40px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 991px) and (min-width: 768px) {
+    .gallery-grid {
+        column-width: 160px;
+        column-gap: 12px;
+        padding: 0 30px;
+    }
+    
+    .gallery-item {
+        margin-bottom: 12px;
+    }
+    
+    .gallery-header {
+        padding: 0 30px;
+        margin-bottom: 40px;
+    }
+    
+    .gallery-header h2 {
+        font-size: 28px;
+    }
+    
+    .gallery-section {
+        padding: 40px 0;
+        margin-bottom: 60px;
+    }
+}
+
+/* Mobile grande */
+@media (max-width: 767px) and (min-width: 480px) {
+    .gallery-grid {
+        column-width: 140px;
+        column-gap: 10px;
+        padding: 0 20px;
+    }
+    
+    .gallery-item {
+        margin-bottom: 10px;
+    }
+    
+    .gallery-header {
+        padding: 0 20px;
+        margin-bottom: 35px;
+    }
+    
+    .gallery-header h2 {
+        font-size: 24px;
+    }
+    
+    .gallery-overlay {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}
+
+/* Mobile pequeño */
+@media (max-width: 479px) {
+    .gallery-grid {
+        column-count: 2;
+        column-width: auto;
+        column-gap: 8px;
+        padding: 0 15px;
+    }
+    
+    .gallery-item {
+        margin-bottom: 8px;
+    }
+    
+    .gallery-section {
+        padding: 30px 0;
+        margin-bottom: 40px;
+    }
+    
+    .gallery-header {
+        padding: 0 15px;
+        margin-bottom: 30px;
+    }
+    
+    .gallery-header h2 {
+        font-size: 20px;
+    }
+    
+    .gallery-item {
+        border-radius: 6px;
+    }
+    
+    .gallery-overlay {
+        padding: 5px 8px;
+        font-size: 10px;
+        bottom: 10px;
+        left: 10px;
+    }
+}
+
+/* ================================
+   FALLBACK PARA NAVEGADORES ANTIGUOS
+   ================================ */
+
+@supports not (column-count: auto) {
+    .gallery-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+    
+    .gallery-item {
+        width: calc(20% - 12px);
+        margin-bottom: 16px;
+    }
+    
+    @media (max-width: 1199px) {
+        .gallery-item {
+            width: calc(25% - 10px);
+        }
+    }
+    
+    @media (max-width: 991px) {
+        .gallery-item {
+            width: calc(33.333% - 8px);
+        }
+    }
+    
+    @media (max-width: 767px) {
+        .gallery-item {
+            width: calc(50% - 5px);
+        }
+    }
+    
+    @media (max-width: 479px) {
+        .gallery-item {
+            width: 100%;
+        }
+    }
+}
