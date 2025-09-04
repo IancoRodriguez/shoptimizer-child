@@ -111,27 +111,27 @@ get_header(); ?>
     <div class="gallery-grid">
         <div class="gallery-item">
             <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/gallery/foto1.jpg" alt="Trabajo 1">
-            <div class="gallery-overlay">Messengers</div>
+            <div class="gallery-overlay">Texto</div>
         </div>
         <div class="gallery-item">
             <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/gallery/foto2.jpg" alt="Trabajo 2">
-            <div class="gallery-overlay">Travel & Luggage</div>
+            <div class="gallery-overlay">Texto</div>
         </div>
         <div class="gallery-item">
             <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/gallery/foto3.jpg" alt="Trabajo 3">
-            <div class="gallery-overlay">Laptop Bags</div>
+            <div class="gallery-overlay">Texto</div>
         </div>
         <div class="gallery-item">
             <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/gallery/foto4.jpg" alt="Trabajo 4">
-            <div class="gallery-overlay">Backpack</div>
+            <div class="gallery-overlay">Texto</div>
         </div>
         <div class="gallery-item">
             <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/gallery/foto5.jpg" alt="Trabajo 5">
-            <div class="gallery-overlay">Custom Items</div>
+            <div class="gallery-overlay">Texto</div>
         </div>
         <div class="gallery-item">
             <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/gallery/foto6.jpg" alt="Trabajo 6">
-            <div class="gallery-overlay">Accessories</div>
+            <div class="gallery-overlay">Texto</div>
         </div>
     </div>
 </section>
