@@ -493,7 +493,6 @@ Version: 1.0.0
 /* ================================
    GALERÍA FULL-WIDTH REAL - SIN LIMITACIONES
    ================================ */
-
 .gallery-section {
     /* Full width usando método Shoptimizer */
     width: 100vw;
@@ -526,15 +525,11 @@ Version: 1.0.0
     margin: 0 auto;
     padding: 0 40px;
     
-    /* CSS Columns para verdadero efecto masonry */
+    /* CSS Columns para verdadero efecto masonry - IMÁGENES MÁS GRANDES */
     column-count: auto;
-    column-width: 220px;
-    column-gap: 16px;
+    column-width: 280px;
+    column-gap: 20px;
     column-fill: balance;
-    
-    /* Centrar el contenido masonry
-    text-align: center;
-    max-width: fit-content; */
 }
 
 .gallery-item {
@@ -547,7 +542,7 @@ Version: 1.0.0
     
     /* Masonry específico */
     break-inside: avoid;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
     display: inline-block;
     width: 100%;
     
@@ -555,15 +550,15 @@ Version: 1.0.0
 }
 
 .gallery-item:nth-child(2n) {
-    padding-bottom: 8px;
+    padding-bottom: 12px;
 }
 
 .gallery-item:nth-child(3n) {
-    padding-bottom: 16px;
+    padding-bottom: 20px;
 }
 
 .gallery-item:nth-child(5n) {
-    padding-bottom: 12px;
+    padding-bottom: 16px;
 }
 
 .gallery-item:hover {
@@ -607,9 +602,9 @@ Version: 1.0.0
 /* Pantallas muy grandes - aprovechar todo el espacio */
 @media (min-width: 1400px) {
     .gallery-grid {
-        column-width: 240px;
+        column-width: 450px;
+        column-gap: 28px;
         padding: 0 60px;
-        max-width: calc(100vw - 120px);
     }
     
     .gallery-header {
@@ -620,9 +615,9 @@ Version: 1.0.0
 /* Desktop estándar */
 @media (max-width: 1399px) and (min-width: 1200px) {
     .gallery-grid {
-        column-width: 200px;
+        column-width: 400px;
+        column-gap: 24px;
         padding: 0 50px;
-        max-width: calc(100vw - 100px);
     }
     
     .gallery-header {
@@ -633,14 +628,13 @@ Version: 1.0.0
 /* Laptop */
 @media (max-width: 1199px) and (min-width: 992px) {
     .gallery-grid {
-        column-width: 180px;
-        column-gap: 14px;
+        column-width: 300px;
+        column-gap: 20px;
         padding: 0 40px;
-        max-width: calc(100vw - 80px);
     }
     
     .gallery-item {
-        margin-bottom: 14px;
+        margin-bottom: 20px;
     }
     
     .gallery-header {
@@ -651,13 +645,13 @@ Version: 1.0.0
 /* Tablet */
 @media (max-width: 991px) and (min-width: 768px) {
     .gallery-grid {
-        column-width: 160px;
-        column-gap: 12px;
+        column-width: 200px;
+        column-gap: 16px;
         padding: 0 30px;
     }
     
     .gallery-item {
-        margin-bottom: 12px;
+        margin-bottom: 16px;
     }
     
     .gallery-header {
@@ -678,13 +672,13 @@ Version: 1.0.0
 /* Mobile grande */
 @media (max-width: 767px) and (min-width: 480px) {
     .gallery-grid {
-        column-width: 140px;
-        column-gap: 10px;
+        column-width: 180px;
+        column-gap: 12px;
         padding: 0 20px;
     }
     
     .gallery-item {
-        margin-bottom: 10px;
+        margin-bottom: 12px;
     }
     
     .gallery-header {
@@ -707,12 +701,12 @@ Version: 1.0.0
     .gallery-grid {
         column-count: 2;
         column-width: auto;
-        column-gap: 8px;
+        column-gap: 10px;
         padding: 0 15px;
     }
     
     .gallery-item {
-        margin-bottom: 8px;
+        margin-bottom: 10px;
     }
     
     .gallery-section {
@@ -744,7 +738,6 @@ Version: 1.0.0
 /* ================================
    FALLBACK PARA NAVEGADORES ANTIGUOS
    ================================ */
-
 @supports not (column-count: auto) {
     .gallery-grid {
         display: flex;
