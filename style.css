@@ -9,9 +9,9 @@ Version: 1.0.0
    VARIABLES CSS
    ================================ */
 :root {
-    --primary-color: #2c5aa0;
-    --secondary-color: #1a365d;
-    --accent-color: #ffd700;
+    --primary-color: #0E5084;
+    --secondary-color: #1D2327;
+    --accent-color: #DC9814;
     --white: #ffffff;
     --light-bg: #f8f9fa;
     --text-color: #333333;
@@ -78,12 +78,14 @@ Version: 1.0.0
 @media (max-width: 1024px) {
     .hero-banner {
         background-image: url('images/banner_tablet.jpg');
+        height: 320px;
     }
 }
 
 @media (max-width: 768px) {
     .hero-banner {
         background-image: url('images/banner_mobile.jpg');
+        height: 280px;
     }
 }
 
@@ -593,6 +595,283 @@ Version: 1.0.0
 
 .gallery-item:hover .gallery-overlay {
     opacity: 1;
+}
+
+/* ================================
+   SECCIÓN SOLUCIONES CORPORATIVAS
+   ================================ */
+.solutions-section {
+    background: var(--white);
+    padding: 80px 0;
+    margin: 80px 0;
+}
+
+.solutions-container {
+    /* Usar sistema col-full de Shoptimizer */
+    box-sizing: content-box;
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 1170px;
+    padding-right: 2.617924em;
+    padding-left: 2.617924em;
+}
+
+.solutions-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.solutions-header h2 {
+    font-size: 36px;
+    color: var(--secondary-color);
+    margin: 0 0 15px 0;
+    font-weight: 600;
+}
+
+.solutions-subtitle {
+    font-size: 18px;
+    color: var(--text-color);
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* Tabs */
+.solutions-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.solution-tab {
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid var(--primary-color);
+    background: var(--white);
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.solution-tab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.solution-tab.active {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+/* Content */
+.solution-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.solution-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.solution-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.solution-grid.reverse {
+    grid-template-columns: 1fr 1fr;
+}
+
+.solution-text h3 {
+    font-size: 28px;
+    color: var(--secondary-color);
+    margin: 0 0 20px 0;
+    font-weight: 600;
+}
+
+.solution-text p {
+    font-size: 16px;
+    color: var(--text-color);
+    margin: 0 0 30px 0;
+    line-height: 1.6;
+}
+
+/* Solution Items Grid */
+.solution-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.solution-item {
+    background: var(--light-bg);
+    padding: 15px 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.solution-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 3px 10px rgba(44, 90, 160, 0.15);
+    background: var(--white);
+}
+
+.solution-item span {
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 15px;
+    display: block;
+}
+
+/* Image */
+.solution-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.solution-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.solution-image img:hover {
+    transform: scale(1.02);
+}
+
+/* CTA Button */
+.solutions-cta {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.solutions-btn {
+    display: inline-block;
+    padding: 18px 50px;
+    background: var(--primary-color);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(44, 90, 160, 0.2);
+}
+
+.solutions-btn:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(44, 90, 160, 0.3);
+    text-decoration: none;
+    color: var(--white);
+}
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+
+@media (max-width: 992px) {
+    .solutions-container {
+        padding-right: 1em;
+        padding-left: 1em;
+    }
+    
+    .solution-grid,
+    .solution-grid.reverse {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .solutions-header h2 {
+        font-size: 28px;
+    }
+    
+    .solution-text h3 {
+        font-size: 24px;
+    }
+    
+    .solutions-section {
+        padding: 60px 0;
+        margin: 60px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .solution-items {
+        grid-template-columns: 1fr;
+    }
+    
+    .solutions-tabs {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0 20px;
+    }
+    
+    .solution-tab {
+        text-align: center;
+    }
+    
+    .solutions-header h2 {
+        font-size: 24px;
+    }
+    
+    .solutions-subtitle {
+        font-size: 16px;
+    }
+    
+    .solution-text h3 {
+        font-size: 22px;
+    }
+    
+    .solution-text p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .solutions-section {
+        padding: 40px 0;
+        margin: 40px 0;
+    }
+    
+    .solutions-header {
+        margin-bottom: 30px;
+    }
+    
+    .solutions-tabs {
+        margin-bottom: 30px;
+    }
+    
+    .solution-tab {
+        padding: 12px 30px;
+        font-size: 15px;
+    }
+    
+    .solutions-btn {
+        padding: 15px 40px;
+        font-size: 15px;
+    }
 }
 
 /* ================================

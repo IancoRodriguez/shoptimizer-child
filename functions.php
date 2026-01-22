@@ -14,7 +14,7 @@ function shoptimizer_child_enqueue_styles()
         'shoptimizer-child-style',
         get_stylesheet_directory_uri() . '/style.css',
         array('shoptimizer-parent-style'),
-        wp_get_theme()->get('1.0.33')
+        wp_get_theme()->get('1.0.39')
     );
 }
 add_action('wp_enqueue_scripts', 'shoptimizer_child_enqueue_styles');
@@ -90,5 +90,36 @@ function cambiar_textos_checkout_pasos($translated, $text, $domain)
 }
 add_filter('gettext', 'cambiar_textos_checkout_pasos', 20, 3);
 add_filter('ngettext', 'cambiar_textos_checkout_pasos', 20, 3);
+
+
+// JavaScript para los tabs de soluciones
+function solutions_tabs_script() {
+    // Solo cargar en la página home
+    if (is_page_template('page-home.php')) {
+        ?>
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.solution-tab');
+            const contents = document.querySelectorAll('.solution-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Remove active from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active to clicked tab and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+        });
+        </script>
+        <?php
+    }
+}
+add_action('wp_footer', 'solutions_tabs_script');
 
 ?>
