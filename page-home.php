@@ -133,6 +133,14 @@ get_header(); ?>
             <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/gallery/foto6.webp" alt="Trabajo 6">
             <div class="gallery-overlay">Texto</div>
         </div>
+        <div class="gallery-item">
+            <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/gallery/foto7.webp" alt="Trabajo 7">
+            <div class="gallery-overlay">Texto</div>
+        </div>
+        <div class="gallery-item">
+            <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/gallery/foto7.webp" alt="Trabajo 7">
+            <div class="gallery-overlay">Texto</div>
+        </div>
     </div>
 </section>
 
@@ -141,136 +149,129 @@ get_header(); ?>
     <div class="solutions-container">
         
         <div class="solutions-header">
-            <h2>Título de la Sección</h2>
-            <p class="solutions-subtitle">Subtítulo o descripción breve aquí</p>
+            <h2>Regalos personalizados para cada necesidad</h2>
+            <p class="solutions-subtitle">Elegí la opción que mejor se adapte a vos</p>
         </div>
 
         <!-- Tabs -->
         <div class="solutions-tabs">
-            <button class="solution-tab active" data-tab="tab1">Opción 1</button>
-            <button class="solution-tab" data-tab="tab2">Opción 2</button>
+            <button class="solution-tab active" data-tab="benefits-tab1">Por menor</button>
+            <button class="solution-tab" data-tab="benefits-tab2">Empresas</button>
         </div>
 
-        <!-- Tab 1 Content -->
-        <div id="tab1" class="solution-content active">
+        <!-- Tab 1 Content - Por menor -->
+        <div id="benefits-tab1" class="solution-content active">
             <div class="solution-grid">
                 <div class="solution-text">
-                    <h3>Título de Opción 1</h3>
-                    <p>Descripción o texto introductorio para esta opción.</p>
+                    <h3>Regalos que comunican intención</h3>
+                    <p>Los regalos personalizados permiten transmitir cercanía, cuidado y significado. Son piezas pensadas para acompañar momentos importantes y generar un recuerdo duradero.</p>
                     
                     <div class="solution-items">
                         <div class="solution-item">
-                            <span>Beneficio o servicio 1</span>
+                            <span>Diseño personalizado según cada ocasión</span>
                         </div>
                         <div class="solution-item">
-                            <span>Beneficio o servicio 2</span>
+                            <span>Ideal para cumpleaños, aniversarios y celebraciones especiales</span>
                         </div>
                         <div class="solution-item">
-                            <span>Beneficio o servicio 3</span>
+                            <span>Posibilidad de grabado con nombres, fechas o mensajes</span>
                         </div>
                         <div class="solution-item">
-                            <span>Beneficio o servicio 4</span>
+                            <span>Piezas únicas, no seriadas</span>
                         </div>
                         <div class="solution-item">
-                            <span>Beneficio o servicio 5</span>
+                            <span>Producción cuidada y materiales seleccionados</span>
                         </div>
                         <div class="solution-item">
-                            <span>Beneficio o servicio 6</span>
+                            <span>Presentación lista para regalar</span>
                         </div>
                     </div>
                 </div>
                 
                 <div class="solution-image">
                     <svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Ilustración 1: Personas celebrando -->
+                        <!-- Ilustración: Regalo con corazón -->
                         <ellipse cx="200" cy="350" rx="150" ry="20" fill="#e8e8e8" opacity="0.5"/>
                         
-                        <!-- Persona 1 -->
-                        <circle cx="150" cy="180" r="40" fill="#1D2327"/>
-                        <path d="M150 220 Q140 250 130 300 L170 300 Q160 250 150 220 Z" fill="#0E5084"/>
-                        <rect x="115" y="240" width="15" height="60" rx="7" fill="#1D2327"/>
-                        <rect x="170" y="240" width="15" height="60" rx="7" fill="#1D2327"/>
-                        <path d="M110 250 L100 280" stroke="#1D2327" stroke-width="8" stroke-linecap="round"/>
-                        <path d="M190 250 L200 280" stroke="#1D2327" stroke-width="8" stroke-linecap="round"/>
+                        <!-- Caja de regalo -->
+                        <rect x="140" y="180" width="120" height="120" rx="10" fill="#0E5084"/>
+                        <rect x="140" y="180" width="120" height="30" fill="#1D2327"/>
                         
-                        <!-- Persona 2 -->
-                        <circle cx="250" cy="200" r="35" fill="#0E5084"/>
-                        <path d="M250 235 Q245 260 240 300 L260 300 Q255 260 250 235 Z" fill="#1D2327"/>
-                        <rect x="230" y="255" width="12" height="50" rx="6" fill="#0E5084"/>
-                        <rect x="258" y="255" width="12" height="50" rx="6" fill="#0E5084"/>
-                        <path d="M220 265 L205 290" stroke="#0E5084" stroke-width="7" stroke-linecap="round"/>
-                        <path d="M280 265 L295 290" stroke="#0E5084" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Moño -->
+                        <rect x="195" y="140" width="10" height="60" fill="#DC9814"/>
+                        <path d="M160 170 Q150 150 170 140 L180 150 L170 160 Z" fill="#DC9814"/>
+                        <path d="M240 170 Q250 150 230 140 L220 150 L230 160 Z" fill="#DC9814"/>
+                        <circle cx="200" cy="170" r="15" fill="#DC9814"/>
                         
-                        <!-- Elementos de celebración -->
-                        <circle cx="180" cy="120" r="8" fill="#DC9814" opacity="0.7"/>
-                        <circle cx="220" cy="110" r="6" fill="#0E5084" opacity="0.7"/>
-                        <circle cx="160" cy="140" r="7" fill="#DC9814" opacity="0.7"/>
-                        <circle cx="270" cy="150" r="8" fill="#0E5084" opacity="0.7"/>
-                        <path d="M190 130 L195 145 L205 140" stroke="#DC9814" stroke-width="3" fill="none"/>
-                        <path d="M240 135 L245 150 L255 145" stroke="#0E5084" stroke-width="3" fill="none"/>
+                        <!-- Corazón flotante -->
+                        <path d="M200 240 L185 255 Q175 265 175 275 Q175 290 190 300 L200 310 L210 300 Q225 290 225 275 Q225 265 215 255 Z" fill="#DC9814" opacity="0.3"/>
+                        
+                        <!-- Estrellas decorativas -->
+                        <circle cx="120" cy="160" r="6" fill="#DC9814" opacity="0.6"/>
+                        <circle cx="280" cy="170" r="8" fill="#DC9814" opacity="0.6"/>
+                        <circle cx="110" cy="220" r="5" fill="#0E5084" opacity="0.6"/>
+                        <circle cx="290" cy="230" r="7" fill="#0E5084" opacity="0.6"/>
                     </svg>
                 </div>
             </div>
         </div>
 
-        <!-- Tab 2 Content -->
-        <div id="tab2" class="solution-content">
+        <!-- Tab 2 Content - Empresas -->
+        <div id="benefits-tab2" class="solution-content">
             <div class="solution-grid reverse">
                 <div class="solution-image">
                     <svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Ilustración 2: Persona con megáfono -->
+                        <!-- Ilustración: Maletín corporativo -->
                         <ellipse cx="200" cy="350" rx="140" ry="18" fill="#e8e8e8" opacity="0.5"/>
                         
-                        <!-- Persona -->
-                        <circle cx="200" cy="200" r="45" fill="#1D2327"/>
-                        <path d="M200 245 Q190 280 180 330 L220 330 Q210 280 200 245 Z" fill="#0E5084"/>
-                        <rect x="165" y="270" width="18" height="65" rx="9" fill="#1D2327"/>
-                        <rect x="217" y="270" width="18" height="65" rx="9" fill="#1D2327"/>
+                        <!-- Maletín -->
+                        <rect x="130" y="200" width="140" height="100" rx="10" fill="#1D2327"/>
+                        <rect x="130" y="200" width="140" height="20" fill="#0E5084"/>
+                        <rect x="185" y="180" width="30" height="25" rx="5" fill="#1D2327"/>
                         
-                        <!-- Brazos levantados -->
-                        <path d="M160 260 Q140 240 130 210" stroke="#1D2327" stroke-width="12" stroke-linecap="round"/>
-                        <path d="M240 260 Q260 240 270 210" stroke="#1D2327" stroke-width="12" stroke-linecap="round"/>
+                        <!-- Cierre dorado -->
+                        <circle cx="200" cy="250" r="12" fill="#DC9814"/>
+                        <rect x="198" y="245" width="4" height="15" fill="#1D2327"/>
                         
-                        <!-- Megáfono -->
-                        <path d="M260 180 L310 160 L315 185 L265 205 Z" fill="#DC9814"/>
-                        <ellipse cx="265" cy="192.5" rx="8" ry="15" fill="#1D2327"/>
-                        <path d="M315 172.5 Q330 172.5 330 185" stroke="#DC9814" stroke-width="3" fill="none"/>
+                        <!-- Logo placeholder en maletín -->
+                        <circle cx="200" cy="230" r="20" fill="#0E5084" opacity="0.3"/>
+                        <path d="M190 230 L195 240 L205 220 L210 230" stroke="#DC9814" stroke-width="3" fill="none"/>
                         
-                        <!-- Ondas de sonido -->
-                        <path d="M320 165 Q335 165 340 160" stroke="#DC9814" stroke-width="3" stroke-linecap="round" fill="none"/>
-                        <path d="M322 175 Q340 175 348 170" stroke="#DC9814" stroke-width="3" stroke-linecap="round" fill="none"/>
-                        <path d="M320 185 Q335 185 340 190" stroke="#DC9814" stroke-width="3" stroke-linecap="round" fill="none"/>
+                        <!-- Documentos saliendo -->
+                        <rect x="240" y="160" width="50" height="70" rx="5" fill="white" stroke="#0E5084" stroke-width="2"/>
+                        <line x1="250" y1="175" x2="280" y2="175" stroke="#0E5084" stroke-width="2"/>
+                        <line x1="250" y1="190" x2="280" y2="190" stroke="#0E5084" stroke-width="2"/>
+                        <line x1="250" y1="205" x2="275" y2="205" stroke="#0E5084" stroke-width="2"/>
                         
-                        <!-- Gráficos flotantes -->
-                        <rect x="110" y="140" width="50" height="70" rx="5" fill="white" stroke="#0E5084" stroke-width="2"/>
-                        <rect x="120" y="180" width="8" height="20" fill="#DC9814"/>
-                        <rect x="132" y="170" width="8" height="30" fill="#0E5084"/>
-                        <rect x="144" y="160" width="8" height="40" fill="#DC9814"/>
+                        <!-- Gráfico de crecimiento -->
+                        <path d="M110 240 L125 230 L140 220 L155 210" stroke="#DC9814" stroke-width="3" fill="none"/>
+                        <circle cx="110" cy="240" r="4" fill="#DC9814"/>
+                        <circle cx="155" cy="210" r="4" fill="#DC9814"/>
                     </svg>
                 </div>
                 
                 <div class="solution-text">
-                    <h3>Título de Opción 2</h3>
-                    <p>Descripción o texto introductorio para esta opción.</p>
+                    <h3>Regalos corporativos que refuerzan marca</h3>
+                    <p>El regalo corporativo personalizado es una herramienta estratégica para fortalecer vínculos, comunicar valores y mejorar la recordación de marca.</p>
                     
                     <div class="solution-items">
                         <div class="solution-item">
-                            <span>Beneficio o servicio 1</span>
+                            <span>Refuerzan la identidad corporativa</span>
                         </div>
                         <div class="solution-item">
-                            <span>Beneficio o servicio 2</span>
+                            <span>Aportan valor a acciones comerciales y de fidelización</span>
                         </div>
                         <div class="solution-item">
-                            <span>Beneficio o servicio 3</span>
+                            <span>Personalización con logo, mensaje o campaña</span>
                         </div>
                         <div class="solution-item">
-                            <span>Beneficio o servicio 4</span>
+                            <span>Mayor impacto frente a regalos estándar</span>
                         </div>
                         <div class="solution-item">
-                            <span>Beneficio o servicio 5</span>
+                            <span>Soluciones alineadas a objetivos de marca</span>
                         </div>
                         <div class="solution-item">
-                            <span>Beneficio o servicio 6</span>
+                            <span>Imagen profesional y coherente</span>
                         </div>
                     </div>
                 </div>
@@ -282,6 +283,20 @@ get_header(); ?>
             <a href="#contacto" class="solutions-btn">Pedir presupuesto</a>
         </div>
 
+    </div>
+</section>
+
+
+<!-- Sección Clientes -->
+<section class="clients-section">
+    <div class="clients-container">
+        <div class="clients-header">
+            <h2>Confían en nosotros</h2>
+        </div>
+        <div class="clients-image">
+            <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/clientes-banner.webp" 
+                alt="Nuestros Clientes">
+        </div>
     </div>
 </section>
 
