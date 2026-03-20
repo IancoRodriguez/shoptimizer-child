@@ -14,7 +14,7 @@ function shoptimizer_child_enqueue_styles()
         'shoptimizer-child-style',
         get_stylesheet_directory_uri() . '/style.css',
         array('shoptimizer-parent-style'),
-        wp_get_theme()->get('1.0.45')
+        wp_get_theme()->get('1.0.51')
     );
 }
 add_action('wp_enqueue_scripts', 'shoptimizer_child_enqueue_styles');

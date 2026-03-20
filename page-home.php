@@ -287,7 +287,7 @@ get_header(); ?>
 </section>
 
 
-<!-- Sección Clientes -->
+<!-- Sección Clientes 
 <section class="clients-section">
     <div class="clients-container">
         <div class="clients-header">
@@ -298,6 +298,11 @@ get_header(); ?>
                 alt="Nuestros Clientes">
         </div>
     </div>
+</section>
+-->
+
+<!-- Sección Clientes -->
+<section class="clients-banner">
 </section>
 
 
